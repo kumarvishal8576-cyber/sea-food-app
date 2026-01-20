@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Seafood Premium</title>
+
+  <!-- i am using this for importing google fonts -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- this link is contecting css file to html file -->
+
+  <link rel="stylesheet" href="sea food style.css">
+</head>
+
+<body>
+
+  <!-- HEADER SECTION (Logo, Navigation, Cart Icon, Hamburger Menu)Appears on top of every page -->
+
+  <header class="site-header">
+    <div class="container header-inner">
+     
+      <!-- BRAND & LOGO SECTION -->
+
+      <div class="brand">
+        <div class="logo">SF</div>
+        <div>
+          <div class="brand-title">SeaFood • Premium</div>
+          <div class="brand-sub">Luxury seafood & dishes</div>
+        </div>
+      </div>
+
+      <!-- NAVIGATION MENU LINKS -->
+
+      <nav class="main-nav" id="mainNav">
+        <a class="navlink" data-target="home">Home</a>
+        <a class="navlink" data-target="menu">Menu</a>
+        <a class="navlink" data-target="about">About</a>
+        <a class="navlink" data-target="contact">Contact</a>
+        <a class="navlink" data-target="login">Login</a>
+      </nav> 
+
+      <!-- CART BUTTON + MOBILE MENU BUTTON -->
+
+      <div class="header-actions">
+
+        <!-- SHOPPING CART BUTTON -->
+
+        <button class="icon-btn" id="cartBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24">
+            <path d="M3 3h2l.4 2M7 13h10l4-8H5.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <!-- HAMBURGER MENU FOR MOBILE -->
+
+        <button class="hamburger" id="menuToggle">
+          <span></span><span></span><span></span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+
+
+  <!-- HERO SECTION (Homepage Banner)Includes: Headline, Description, Buttons, Search Bar, Image -->
+
+  <main class="container">
+
+    <section id="home" class="hero page-section">
+      
+      <!-- LEFT SIDE TEXT CONTENT -->
+      <div class="hero-left">
+        <h1>Exquisite Seafood. Curated For You.</h1>
+        <p class="lead">Fresh seafood, cooked simply and carefully.</p>
+
+        <!-- CALL-TO-ACTION BUTTONS -->
+        <div class="hero-ctas">
+          <button class="btn primary" onclick="showPage('menu')">View Menu</button>
+          <button class="btn ghost" onclick="showPage('about')">Our Story</button>
+        </div>
+
+        <!-- SEARCH BAR + CATEGORY FILTER -->
+        <div class="search-row">
+          <input id="search" type="search" placeholder="Search items..." oninput="renderProducts()">
+          <select id="category" onchange="renderProducts()">
+            <option value="">All</option>
+            <option value="prawns">Prawns</option>
+            <option value="lobster">Lobster</option>
+            <option value="shrimp">Shrimp</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- RIGHT SIDE IMAGE -->
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop" alt="">
+        <div class="hero-badge">Chef's Pick</div>
+      </div>
+
+    </section>
+  </main>
+
+
+
+  <!-- MAIN CONTENT AREA (All Pages Sections)  which Contains : Menu, About, Contact, Login --> 
+
+  <div class="container main-area">
+
+    <!--  MENU PAGE -->
+
+    <section id="menu" class="page page-section">
+      <h2>Menu</h2>
+      <div class="muted">Handcrafted dishes</div>
+
+      <!-- PRODUCT GRID (Loaded dynamically by JS) -->
+      <div id="productGrid" class="grid"></div>
+    </section>
+
+
+
+    <!-- ABOUT PAGE -->
+
+    <section id="about" class="page page-section">
+      <div class="card">
+        <h2>About Us</h2>
+        <p class="muted">We cook fresh seafood with simple and good techniques.</p>
+      </div>
+    </section>
+
+
+    <!-- CONTACT PAGE -->
+    <section id="contact" class="page page-section">
+      <div class="card">
+        <h2>Contact</h2>
+        <p class="muted">Email: kumarvishal8576@gmail.com<br>Phone: + 91 98777-41856 </p>
+      </div>
+    </section>
+
+
+
+    <!--  LOGIN PAGE  -->
+
+    <section id="login" class="page page-section">
+      <div class="auth-card">
+        <h2>Login</h2>
+
+        <!-- EMAIL INPUT -->
+        <div class="field">
+          <label>Email</label>
+          <input id="loginEmail" type="email">
+        </div>
+
+        <!-- PASSWORD INPUT -->
+        <div class="field">
+          <label>Password</label>
+          <input id="loginPass" type="password">
+        </div>
+
+        <!-- LOGIN & BACK BUTTON -->
+        <button class="btn primary" onclick="fakeLogin()">Login</button>
+        <button class="btn ghost" onclick="showPage('menu')">Back</button>
+      </div>
+    </section>
+
+
+
+    <!-- SIDE CART PANEL (Slides from right) is  showing how : Items added to cart, total price, checkout button -->
+
+    <aside class="side-panel" id="sidePanel">
+      <h3>Your Order</h3>
+      <div class="muted">Simple checkout</div>
+
+      <!-- CART ITEMS ARE INSERTED HERE BY JAVASCRIPT -->
+      <div id="cartList" class="cart-list muted">Your cart is empty</div>
+
+      <!-- TOTAL PRICE + CHECKOUT -->
+      <div id="cartFooter">
+        <div class="total-row">
+          <span>Total</span>
+          <span id="totalAmount" class="total-amount">$0.00</span>
+        </div>
+        <button class="btn primary" onclick="openCheckout()">Checkout</button>
+      </div>
+    </aside>
+
+  </div>
+
+
+
+  <!-- FOOTER SECTION (Bottom of the website) -->
+
+  <footer class="site-footer">
+    <div class="container"> SeaFood Premium</div>
+  </footer>
+
+
+
+  <!--   MODAL POPUP (Used for checkout / item preview)-->
+  <div class="modal-back" id="modalBack">
+    <div class="modal">
+      <button class="close" onclick="closeModal()">✕</button>
+
+      <!-- JS inserts dynamic content here -->
+      <div id="modalContent" class="modal-content"></div>
+    </div>
+  </div>
+
+
+
+  <!-- TOAST NOTIFICATION (Small message popup) -->
+  <div id="toast" class="toast"></div>
+
+
+
+  <!-- MAIN JAVASCRIPT FILE FOR INTERACTIVITY -->
+  <script src="app.js"></script>
+
+</body>
+</html>
